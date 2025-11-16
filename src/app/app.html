@@ -1,0 +1,16 @@
+<main class="todo-container">
+  <h1 style="text-align: center;"><b>Todo List App</b></h1>
+  <div class="add-task">
+    <input [(ngModel)]="newTask" placeholder="Enter New Task">
+    <button (click)="addTask()">Add</button>
+  </div>
+  <ul class="task-list">
+    <li *ngFor="let todoItem of todoList; let i = index" [ngClass]="{'Completed':todoItem.Completed}">
+      <input type="checkbox" [checked]="todoItem.Completed" (change)="toggleCompleted(i)">
+      <span [class.Completed]="todoItem.Completed">{{ todoItem.Task }}</span>
+      <button (click)="deleteTask(todoItem.Id)">Delete</button>
+    </li>
+
+  </ul>
+</main>
+<router-outlet />
